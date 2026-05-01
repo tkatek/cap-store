@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>CAPSTONE — Premium Headwear | 360° Vision</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f2ec;
+            --cream: #ede9df;
+            --gold: #c8a96e;
+            --gold2: #e8c98a;
+            --muted: #7a7060;
+            --dark2: #141210;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.4rem 4rem;
+            mix-blend-mode: normal;
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.85) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: .12em;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: .78rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            opacity: .75;
+            transition: opacity .25s, color .25s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            padding: .55rem 1.6rem;
+            font-family: var(--font-body);
+            font-size: .75rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .25s, color .25s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* HERO */
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200, 169, 110, 0.07) 0%, transparent 70%), var(--black);
+        }
+
+        .hero-grain {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 5;
+            padding-left: 8vw;
+            max-width: 46%;
+        }
+
+        .hero-eyebrow {
+            font-size: .7rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.4rem;
+            opacity: 0;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 9vw, 9rem);
+            line-height: .92;
+            letter-spacing: .03em;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-family: var(--font-serif);
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            margin-top: 2rem;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: rgba(245, 242, 236, 0.55);
+            max-width: 340px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-actions {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: .85rem 2.2rem;
+            font-family: var(--font-body);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .25s;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid rgba(245, 242, 236, 0.3);
+            padding: .85rem 2.2rem;
+            font-family: var(--font-body);
+            font-size: .8rem;
+            font-weight: 500;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: border-color .25s, color .25s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: .4;
+                transform: scaleY(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1.1);
+            }
+        }
+
+        .scroll-label {
+            font-size: .6rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: .7;
+        }
+
+        /* STICKY CANVAS WRAPPER */
+        #canvas-wrapper {
+            position: relative;
+            height: calc(100vh + 100vh + 180vh);
+        }
+
+        #sticky-cap {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        #cap-canvas {
+            width: 52vw;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            margin-right: 4vw;
+            filter: drop-shadow(0 30px 60px rgba(200, 169, 110, 0.2));
+            will-change: transform;
+            background: transparent;
+            border-radius: 24px;
+        }
+
+        /* ABOUT */
+        #about {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .about-inner {
+            padding-left: 8vw;
+            max-width: 46%;
+            pointer-events: all;
+        }
+
+        .section-label {
+            font-size: .65rem;
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .about-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 5.5rem);
+            line-height: .95;
+            letter-spacing: .03em;
+            margin-bottom: 1.8rem;
+        }
+
+        .about-title span {
+            color: var(--gold);
+        }
+
+        .about-body {
+            font-size: .95rem;
+            line-height: 1.8;
+            color: rgba(245, 242, 236, 0.6);
+            max-width: 380px;
+            margin-bottom: 2rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: .3rem;
+        }
+
+        /* WHY US */
+        #why-us {
+            background: var(--dark2);
+            padding: 8rem 8vw;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            letter-spacing: .05em;
+            margin-top: .5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(200, 169, 110, 0.1);
+            padding: 2.8rem 2.2rem;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(200, 169, 110, 0.04);
+            border-color: rgba(200, 169, 110, 0.3);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: .05em;
+            margin-bottom: .8rem;
+        }
+
+        .feature-body {
+            font-size: .85rem;
+            line-height: 1.75;
+            color: rgba(245, 242, 236, 0.5);
+        }
+
+        /* STORE */
+        #store {
+            padding: 8rem 8vw;
+            background: var(--black);
+            position: relative;
+            z-index: 10;
+        }
+
+        .store-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .cap-card {
+            background: var(--dark2);
+            border: 1px solid rgba(200, 169, 110, 0.08);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+            position: relative;
+        }
+
+        .cap-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(200, 169, 110, 0.3);
+        }
+
+        .cap-card-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a1612 0%, #0d0c0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cap-card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, rgba(200, 169, 110, 0.08) 0%, transparent 70%);
+        }
+
+        .cap-card-badge {
+            position: absolute;
+            top: .8rem;
+            right: .8rem;
+            background: var(--gold);
+            color: var(--black);
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: .3rem .7rem;
+        }
+
+        .cap-card-body {
+            padding: 1.3rem;
+        }
+
+        .cap-card-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            letter-spacing: .05em;
+            margin-bottom: .3rem;
+        }
+
+        .cap-card-desc {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .cap-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cap-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gold);
+        }
+
+        .add-btn {
+            background: transparent;
+            border: 1px solid rgba(200, 169, 110, 0.3);
+            color: var(--gold);
+            padding: .4rem .9rem;
+            font-size: .65rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* BLOG */
+        #blog {
+            padding: 8rem 8vw;
+            background: var(--dark2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .blog-card {
+            background: var(--black);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .blog-card:hover {
+            border-color: rgba(200, 169, 110, 0.3);
+        }
+
+        .blog-card-img {
+            width: 100%;
+            background: linear-gradient(135deg, #151208, #0a0905);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-card:first-child .blog-card-img {
+            height: 260px;
+        }
+
+        .blog-card:not(:first-child) .blog-card-img {
+            height: 160px;
+        }
+
+        .blog-card-body {
+            padding: 1.5rem;
+        }
+
+        .blog-tag {
+            font-size: .6rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: .6rem;
+        }
+
+        .blog-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin-bottom: .6rem;
+        }
+
+        .blog-card:first-child .blog-title {
+            font-size: 1.4rem;
+        }
+
+        .blog-meta {
+            font-size: .72rem;
+            color: var(--muted);
+        }
+
+        /* CONTACT */
+        #contact {
+            padding: 8rem 8vw;
+            background: var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            opacity: .3;
+        }
+
+        .contact-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 4.5vw, 5rem);
+            line-height: .95;
+            letter-spacing: .03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-title span {
+            color: var(--gold);
+        }
+
+        .contact-body {
+            font-size: .9rem;
+            line-height: 1.8;
+            color: rgba(245, 242, 236, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            font-size: .85rem;
+            color: rgba(245, 242, 236, 0.6);
+        }
+
+        .contact-info-item strong {
+            color: var(--gold);
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            min-width: 60px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+
+        .form-field label {
+            font-size: .65rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .form-field input,
+        .form-field textarea,
+        .form-field select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(200, 169, 110, 0.15);
+            color: var(--white);
+            padding: .85rem 1rem;
+            font-family: var(--font-body);
+            font-size: .85rem;
+            outline: none;
+            transition: border-color 0.2s;
+            resize: none;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus,
+        .form-field select:focus {
+            border-color: var(--gold);
+        }
+
+        .form-field select option {
+            background: var(--black);
+        }
+
+        .form-submit {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.25s;
+            align-self: flex-start;
+            margin-top: .5rem;
+        }
+
+        .form-submit:hover {
+            background: var(--gold2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark2);
+            padding: 4rem 8vw 2rem;
+            border-top: 1px solid rgba(200, 169, 110, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .nav-logo {
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .footer-tagline {
+            font-size: .8rem;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: .8rem;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(200, 169, 110, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            background: rgba(200, 169, 110, 0.1);
+        }
+
+        .footer-col h4 {
+            font-size: .65rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+        }
+
+        .footer-col ul a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: .82rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: .72rem;
+            color: var(--muted);
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-legal a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: .72rem;
+            transition: color 0.2s;
+        }
+
+        .footer-legal a:hover {
+            color: var(--white);
+        }
+
+        /* MARQUEE */
+        .marquee-row {
+            overflow: hidden;
+            background: var(--gold);
+            padding: .7rem 0;
+            white-space: nowrap;
+            position: relative;
+            z-index: 10;
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            animation: marqueeScroll 20s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: .2em;
+            color: var(--black);
+            padding: 0 2.5rem;
+        }
+
+        .marquee-dot {
+            opacity: .5;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* REVEAL UTILS */
+        .gsap-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* PRELOADER (lightweight) */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            transition: opacity 0.4s ease;
+        }
+
+        .pre-logo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            letter-spacing: .15em;
+            color: var(--gold);
+        }
+
+        .pre-label {
+            font-size: .7rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="preloader">
+        <div class="pre-logo">CAPSTONE</div>
+        <div class="pre-label">LOADING EXPERIENCE</div>
+    </div>
+
+    <nav>
+        <div class="nav-logo">CAPSTONE</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#store">Store</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="nav-cta">Shop Now</button>
+    </nav>
+
+    <div id="canvas-wrapper">
+        <div id="sticky-cap">
+            <canvas id="cap-canvas" width="800" height="600"
+                style="width:52vw; height:auto; max-height:75vh; aspect-ratio:800/600;"></canvas>
+        </div>
+        <section id="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-grain"></div>
+            <div class="hero-text">
+                <p class="hero-eyebrow"><span class="gold-line"></span>New Collection 2025</p>
+                <h1 class="hero-title">WEAR<br>THE <em>ART</em><br>OF CAP</h1>
+                <p class="hero-sub">Premium handcrafted caps engineered for those who refuse to blend in. Every stitch,
+                    a statement.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary">Explore Collection</button>
+                    <button class="btn-ghost">Our Story</button>
+                </div>
+            </div>
+            <div class="hero-scroll-hint">
+                <div class="scroll-line"></div>
+                <span class="scroll-label">Scroll</span>
+            </div>
+        </section>
+        <section id="about">
+            <div class="about-inner gsap-reveal">
+                <p class="section-label"><span class="gold-line"></span>Who We Are</p>
+                <h2 class="about-title">CRAFTED<br>WITH <span>PURPOSE</span></h2>
+                <p class="about-body">Born in the streets, refined in the studio. CAPSTONE merges traditional hat-making
+                    with contemporary design philosophy — creating pieces that tell a story from every angle.</p>
+                <div class="about-stats">
+                    <div>
+                        <div class="stat-num">12+</div>
+                        <div class="stat-label">Years Crafting</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">48K</div>
+                        <div class="stat-label">Happy Heads</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">Handmade</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="marquee-row">
+        <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+    <section id="why-us">
+        <div class="section-header gsap-reveal">
+            <p class="section-label"><span class="gold-line"></span>Why Choose Us</p>
+            <h2 class="section-title">THE CAPSTONE<br>DIFFERENCE</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">🧵</div>
+                <div class="feature-title">HAND-STITCHED</div>
+                <p class="feature-body">Every cap goes through 47 individual stitching steps, each performed by artisans
+                    with decades of experience.</p>
+            </div>
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">🌿</div>
+                <div class="feature-title">ECO MATERIALS</div>
+                <p class="feature-body">We source only certified organic cotton, recycled polyester blends, and
+                    vegetable-tanned leathers from ethical suppliers.</p>
+            </div>
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">✦</div>
+                <div class="feature-title">LIMITED DROPS</div>
+                <p class="feature-body">No mass production. Each collection is released in limited quantities, ensuring
+                    your cap remains rare.</p>
+            </div>
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">LIFETIME FIT</div>
+                <p class="feature-body">Our adjustable closure system is guaranteed for life. If it fails, we fix or
+                    replace it — zero questions asked.</p>
+            </div>
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">🚚</div>
+                <div class="feature-title">FREE WORLDWIDE</div>
+                <p class="feature-body">Free tracked shipping on every order, everywhere. Delivered in our signature
+                    matte black gift box.</p>
+            </div>
+            <div class="feature-card gsap-reveal">
+                <div class="feature-icon">♻️</div>
+                <div class="feature-title">TAKE-BACK PROGRAM</div>
+                <p class="feature-body">Return any CAPSTONE product. We'll recycle or upcycle it and send you a 20%
+                    discount.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="store">
+        <div class="store-header">
+            <div>
+                <p class="section-label"><span class="gold-line"></span>The Collection</p>
+                <h2 class="section-title">SHOP ALL<br>CAPS</h2>
+            </div><button class="btn-ghost">View All →</button>
+        </div>
+        <div class="store-grid" id="storeGrid"></div>
+    </section>
+
+    <section id="blog">
+        <div class="section-header gsap-reveal" style="text-align:left;margin-bottom:3rem;">
+            <p class="section-label"><span class="gold-line"></span>Stories & Style</p>
+            <h2 class="section-title">FROM THE<br>JOURNAL</h2>
+        </div>
+        <div class="blog-grid">
+            <div class="blog-card gsap-reveal">
+                <div class="blog-card-img">🧢</div>
+                <div class="blog-card-body">
+                    <p class="blog-tag">Culture</p>
+                    <h3 class="blog-title">How Street Culture Shaped the Golden Age of Cap Design</h3>
+                    <p class="blog-meta">May 12, 2025 · 8 min read</p>
+                </div>
+            </div>
+            <div class="blog-card gsap-reveal">
+                <div class="blog-card-img" style="font-size:2.5rem;">🧶</div>
+                <div class="blog-card-body">
+                    <p class="blog-tag">Craft</p>
+                    <h3 class="blog-title">Inside the Workshop: 47 Steps to the Perfect Cap</h3>
+                    <p class="blog-meta">Apr 28, 2025 · 5 min read</p>
+                </div>
+            </div>
+            <div class="blog-card gsap-reveal">
+                <div class="blog-card-img" style="font-size:2.5rem;">🌱</div>
+                <div class="blog-card-body">
+                    <p class="blog-tag">Sustainability</p>
+                    <h3 class="blog-title">Our Journey to Carbon-Neutral by 2026</h3>
+                    <p class="blog-meta">Apr 10, 2025 · 4 min read</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-left gsap-reveal">
+            <p class="section-label"><span class="gold-line"></span>Get In Touch</p>
+            <h2 class="contact-title">LET'S<br>TALK<br><span>CAPS</span></h2>
+            <p class="contact-body">Whether it's a custom order, wholesale enquiry, or just to share your cap passion —
+                our team responds within 24 hours.</p>
+            <div class="contact-info">
+                <div class="contact-info-item"><strong>Email</strong> hello@capstone.co</div>
+                <div class="contact-info-item"><strong>Phone</strong> +1 (800) CAP-STONE</div>
+                <div class="contact-info-item"><strong>HQ</strong> New York, NY — USA</div>
+            </div>
+        </div>
+        <div class="contact-right gsap-reveal">
+            <div class="contact-form">
+                <div class="form-row">
+                    <div class="form-field"><label>First Name</label><input type="text" placeholder="Alex"></div>
+                    <div class="form-field"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+                </div>
+                <div class="form-field"><label>Email</label><input type="email" placeholder="alex@email.com"></div>
+                <div class="form-field"><label>Subject</label><select>
+                        <option>General Enquiry</option>
+                        <option>Custom Order</option>
+                        <option>Wholesale</option>
+                        <option>Collaboration</option>
+                    </select></div>
+                <div class="form-field"><label>Message</label><textarea rows="5"
+                        placeholder="Tell us everything…"></textarea></div><button class="form-submit">Send Message
+                    →</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand"><span class="nav-logo">CAPSTONE</span>
+                <p class="footer-tagline">Premium handcrafted headwear for those who live with intention. Every cap
+                    tells a story.</p>
+                <div class="footer-social">
+                    <div class="social-btn">𝕏</div>
+                    <div class="social-btn">IG</div>
+                    <div class="social-btn">TK</div>
+                    <div class="social-btn">YT</div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Snapbacks</a></li>
+                    <li><a href="#">Fitted Caps</a></li>
+                    <li><a href="#">Beanies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">© 2025 CAPSTONE™ — All rights reserved.</p>
+            <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+    </footer>
+
+    <script>
+        // MARQUEE
+        (function buildMarquee() {
+            const words = ['PREMIUM CAPS', 'HANDCRAFTED', 'LIMITED EDITION', 'FREE SHIPPING', '360° VISION', 'SINCE 2013'];
+            let html = '';
+            for (let r = 0; r < 2; r++) words.forEach(w => { html += `<span class="marquee-item">${w}</span><span class="marquee-item marquee-dot">✦</span>`; });
+            document.getElementById('marqueeTrack').innerHTML = html;
+        })();
+
+        // PRODUCT GRID
+        (function buildStore() {
+            const caps = [
+                { name: 'THE OBSIDIAN', desc: 'Classic snapback • Black matte', price: '$89', badge: 'NEW', emoji: '🖤' },
+                { name: 'GOLDRUSH', desc: 'Fitted 59Fifty • Wheat/Gold', price: '$95', badge: 'HOT', emoji: '🌾' },
+                { name: 'ARCTIC FOX', desc: 'Dad cap • Off-white linen', price: '$75', badge: null, emoji: '🤍' },
+                { name: 'EMBER', desc: 'Trucker • Burnt orange mesh', price: '$79', badge: 'NEW', emoji: '🧡' },
+                { name: 'MIDNIGHT', desc: 'Snapback • Navy/Silver', price: '$85', badge: null, emoji: '🌙' },
+                { name: 'TERRA', desc: 'Dad cap • Olive ripstop', price: '$72', badge: 'SALE', emoji: '🌿' },
+                { name: 'CHROME', desc: 'Fitted • Metallic silver', price: '$99', badge: 'LTD', emoji: '✦' },
+                { name: 'UMBER', desc: 'Bucket • Caramel suede', price: '$88', badge: null, emoji: '🍂' },
+            ];
+            const grid = document.getElementById('storeGrid');
+            grid.innerHTML = caps.map(c => `<div class="cap-card gsap-reveal"><div class="cap-card-img">${c.badge ? `<div class="cap-card-badge">${c.badge}</div>` : ''}<span style="position:relative;z-index:1;font-size:3.5rem;">${c.emoji}</span></div><div class="cap-card-body"><div class="cap-card-name">${c.name}</div><div class="cap-card-desc">${c.desc}</div><div class="cap-card-footer"><span class="cap-price">${c.price}</span><button class="add-btn">Add +</button></div></div></div>`).join('');
+        })();
+
+        // ----------------------------- 360° DYNAMIC CANVAS (NO EXTERNAL FRAMES)
+        const canvas = document.getElementById('cap-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function setCanvasSize() {
+            const rect = canvas.parentElement?.getBoundingClientRect();
+            const w = Math.min(window.innerWidth * 0.5, 700);
+            canvas.width = 800;
+            canvas.height = 600;
+            canvas.style.width = `${Math.min(w, 560)}px`;
+            canvas.style.height = 'auto';
+        }
+        window.addEventListener('resize', () => setCanvasSize());
+        setCanvasSize();
+
+        function drawCap(progress) {
+            // progress: 0 to 1 -> full 360° product rotation feel (perspective shift)
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width, h = canvas.height;
+            const angleRad = progress * Math.PI * 2; // rotation illusion
+
+            // premium background aura
+            const gradBack = ctx.createLinearGradient(0, 0, w, h);
+            gradBack.addColorStop(0, '#141210');
+            gradBack.addColorStop(1, '#0a0a0a');
+            ctx.fillStyle = gradBack;
+            ctx.fillRect(0, 0, w, h);
+
+            // Dynamic metallic ring
+            ctx.save();
+            ctx.shadowBlur = 28;
+            ctx.shadowColor = `rgba(200,169,110,${0.2 + progress * 0.2})`;
+
+            // Main cap crown shape (base)
+            const crownX = w * 0.5;
+            const crownY = h * 0.48;
+            const crownW = w * 0.46;
+            const crownH = h * 0.4;
+            const shiftX = Math.sin(angleRad) * 12; // subtle rotation sway
+            const tilt = Math.cos(angleRad * 0.8) * 3;
+
+            ctx.beginPath();
+            ctx.ellipse(crownX + shiftX * 0.6, crownY + tilt, crownW, crownH * 0.9, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#1e1b17';
+            ctx.fill();
+            ctx.strokeStyle = `rgba(200,169,110,${0.5 + Math.sin(angleRad) * 0.2})`;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Brim (visor) with rotation-wobble
+            ctx.beginPath();
+            const brimDir = Math.sin(angleRad) * 0.25;
+            const brimAngle = -0.35 + brimDir * 0.3;
+            const brimStartX = crownX + shiftX - crownW * 0.4;
+            const brimEndX = crownX + shiftX + crownW * 0.55;
+            const brimY = crownY + crownH * 0.2 + Math.sin(angleRad) * 6;
+            ctx.moveTo(brimStartX, brimY);
+            ctx.quadraticCurveTo(crownX + shiftX + (Math.cos(angleRad) * 15), brimY + 28 + Math.cos(angleRad) * 8, brimEndX, brimY - 5);
+            ctx.lineTo(brimEndX - 10, brimY + 14);
+            ctx.quadraticCurveTo(crownX + shiftX + (Math.cos(angleRad) * 12), brimY + 42, brimStartX + 12, brimY + 12);
+            ctx.fillStyle = '#2a241e';
+            ctx.fill();
+            ctx.fillStyle = `rgba(200,169,110,${0.5})`;
+            ctx.font = `bold ${Math.floor(w * 0.12)}px "Bebas Neue"`;
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = `rgba(200,169,110,${0.7 + Math.sin(angleRad) * 0.2})`;
+            ctx.fillText("C", crownX + shiftX - 12, crownY - 10);
+            ctx.font = `${Math.floor(w * 0.06)}px "DM Sans"`;
+            ctx.fillStyle = `rgba(245,242,236,${0.8})`;
+            ctx.fillText("360°", crownX + shiftX + 25, crownY + 35);
+
+            // side stitch line & dynamic highlights
+            for (let i = 0; i < 4; i++) {
+                ctx.beginPath();
+                const fakeAngle = angleRad + i;
+                ctx.ellipse(crownX + shiftX + Math.sin(fakeAngle) * 18, crownY + i * 15, 6, 3, 0, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(200,169,110,${0.3 + Math.sin(angleRad) * 0.2})`;
+                ctx.fill();
+            }
+
+            // reflective gold particle rim
+            ctx.beginPath();
+            ctx.ellipse(crownX + shiftX - 5, crownY - 18, 38, 12, progress * Math.PI, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(200,169,110,${0.2})`;
+            ctx.fill();
+
+            ctx.restore();
+
+            // extra lux shine
+            ctx.beginPath();
+            ctx.moveTo(crownX + shiftX - 30, crownY - 20);
+            ctx.lineTo(crownX + shiftX - 10, crownY - 42);
+            ctx.lineTo(crownX + shiftX + 15, crownY - 35);
+            ctx.fillStyle = `rgba(232,201,138,${0.25})`;
+            ctx.fill();
+        }
+
+        // ANIMATION & SCROLL
+        function initProceduralCapSpin() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            let currentProgress = 0;
+            function updateCap(progressVal) {
+                currentProgress = Math.min(1, Math.max(0, progressVal));
+                drawCap(currentProgress);
+            }
+
+            ScrollTrigger.create({
+                trigger: '#canvas-wrapper',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 1.2,
+                onUpdate: (self) => {
+                    // map scroll progress inside wrapper to full 0-1 spin
+                    let rawProgress = self.progress;
+                    const cappedProgress = Math.min(rawProgress * 1.1, 1);
+                    updateCap(cappedProgress);
+                }
+            });
+
+            // initial draw
+            drawCap(0);
+
+            // text animation
+            gsap.to('.hero-eyebrow', { opacity: 1, duration: 0.8, delay: 0.2 });
+            gsap.to('.hero-title', { opacity: 1, y: 0, duration: 1, delay: 0.35, ease: 'power3.out' });
+            gsap.to('.hero-sub', { opacity: 1, y: 0, duration: 0.8, delay: 0.55 });
+            gsap.to('.hero-actions', { opacity: 1, y: 0, duration: 0.8, delay: 0.75 });
+            gsap.to('.hero-scroll-hint', { opacity: 1, duration: 0.8, delay: 1.1 });
+
+            // hero fade out on scroll
+            gsap.to('.hero-text', { y: -100, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+            gsap.to('.hero-scroll-hint', { opacity: 0, scrollTrigger: { trigger: '#hero', start: 'top top', end: '20% top', scrub: true } });
+
+            // cap subtle parallax
+            gsap.to('#cap-canvas', { y: 40, ease: 'none', scrollTrigger: { trigger: '#canvas-wrapper', start: 'top top', end: 'bottom bottom', scrub: 1.5 } });
+
+            // reveal elements
+            gsap.utils.toArray('.gsap-reveal').forEach(el => {
+                gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' } });
+            });
+            gsap.utils.toArray('.feature-card').forEach((card, i) => {
+                gsap.fromTo(card, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, delay: (i % 3) * 0.1, scrollTrigger: { trigger: card, start: 'top 90%' } });
+            });
+            gsap.utils.toArray('.cap-card').forEach((card, i) => {
+                gsap.fromTo(card, { opacity: 0, y: 45 }, { opacity: 1, y: 0, duration: 0.6, delay: (i % 4) * 0.08, scrollTrigger: { trigger: card, start: 'top 90%' } });
+            });
+        }
+
+        // preloader dismiss + init
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const pre = document.getElementById('preloader');
+                gsap.to(pre, { opacity: 0, duration: 0.5, onComplete: () => { pre.style.display = 'none'; } });
+                initProceduralCapSpin();
+            }, 400);
+        });
+    </script>
+</body>
+
+</html>
